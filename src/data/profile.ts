@@ -15,6 +15,7 @@ export const profile = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/nazrulworld/' },
     { label: 'Blog', url: 'https://nazrulworld.wordpress.com/' },
     { label: 'X', url: 'https://x.com/nazrulworld' },
+    {label: 'PyPi', url: 'https://pypi.org/user/nazrulworld/' },
   ],
 };
 
