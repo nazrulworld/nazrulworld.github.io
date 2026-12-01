@@ -4,6 +4,8 @@ import {
   profile, flagship, projects, earlierWork, expertise, standards, stack,
 } from '../data/profile';
 import { getStars, getMonthlyDownloads, compact } from '../lib/stats';
+import { Picture } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
 
 const allRepos = [flagship, ...projects].map((p) => p.repo);
 const [stars, downloads] = await Promise.all([
@@ -43,6 +45,7 @@ const year = new Date().getFullYear();
   <main id="top">
     <!-- Hero -->
     <section class="hero wrap">
+      <div class="hero-text">
       <p class="eyebrow reveal">{profile.role}</p>
       <h1 class="reveal">{profile.headline}</h1>
       <p class="lede reveal">
@@ -60,6 +63,20 @@ const year = new Date().getFullYear();
           <li><a class="pill" href={l.url} rel="me">{l.label}<span aria-hidden="true"> ↗</span></a></li>
         ))}
       </ul>
+      </div>
+      <figure class="portrait reveal">
+        <span class="blob blob-a" aria-hidden="true"></span>
+        <span class="blob blob-b" aria-hidden="true"></span>
+        <Picture
+          src={portrait}
+          alt={`Portrait of ${profile.name}`}
+          formats={['avif', 'webp']}
+          widths={[320, 480, 640]}
+          sizes="(min-width: 880px) 380px, 70vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
     </section>
 
     <!-- Stats -->
