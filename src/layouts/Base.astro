@@ -2,6 +2,8 @@
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/fraunces';
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
 
 interface Props {
   title: string;
@@ -9,6 +11,9 @@ interface Props {
 }
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Square crop for link previews; JPEG because some crawlers can't read AVIF/WebP.
+const ogImage = await getImage({ src: portrait, width: 768, height: 768, fit: 'cover', format: 'jpg', quality: 85 });
+const ogImageUrl = new URL(ogImage.src, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -25,7 +30,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="768" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:alt" content="Portrait of Md Nazrul Islam" />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content={ogImageUrl} />
     <script is:inline>
       try {
         const t = localStorage.getItem('theme');
