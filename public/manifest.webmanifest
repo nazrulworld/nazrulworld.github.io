@@ -1,0 +1,15 @@
+{
+  "name": "Md Nazrul Islam · Healthcare IT & FHIR",
+  "short_name": "Nazrul Islam",
+  "description": "Software developer, author of fhir.resources, building healthcare interoperability with Python and Java.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f2ea",
+  "theme_color": "#f6f2ea",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
