@@ -35,6 +35,7 @@ export const flagship: Project = {
     'Pydantic-powered Python models for every HL7® FHIR® resource and data type: R5, R4B and STU3, with validation and JSON, XML and YAML support built in.',
   language: 'Python',
   pypi: 'fhir.resources',
+  docs: 'fhir.resource',
   highlights: ['FHIR R5 · R4B · STU3', 'Pydantic v2 validation', 'JSON · XML · YAML'],
 };
 
