@@ -1,1 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1d1c1a"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="28" fill="#fbfaf8">NI</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#ffffff"/>
+  <!-- shirt -->
+  <path d="M20 64 Q22 56 32 55 Q42 56 44 64 Z" fill="#d62828"/>
+  <!-- ears -->
+  <circle cx="12.5" cy="35" r="5" fill="#f6b98c"/>
+  <circle cx="51.5" cy="35" r="5" fill="#f6b98c"/>
+  <!-- face -->
+  <ellipse cx="32" cy="36" rx="19" ry="18" fill="#fcd2ac"/>
+  <!-- hair -->
+  <path d="M12 34 Q9 14 26 8 Q34 4 44 9 Q50 8 52 13 Q57 20 53 33 Q51 24 46 21 Q38 25 28 22 Q20 20 17 26 Q14 29 12 34 Z" fill="#f59e0b"/>
+  <path d="M20 16 Q30 9 42 13 Q34 12 26 17 Z" fill="#fcd34d"/>
+  <!-- glasses -->
+  <circle cx="23" cy="33" r="7.5" fill="#ffffff" stroke="#8b4513" stroke-width="2.5"/>
+  <circle cx="41" cy="33" r="7.5" fill="#ffffff" stroke="#8b4513" stroke-width="2.5"/>
+  <path d="M30.5 32 Q32 30.5 33.5 32" fill="none" stroke="#8b4513" stroke-width="2.2"/>
+  <path d="M15.5 32 L11 31 M48.5 32 L53 31" stroke="#8b4513" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- eyes -->
+  <ellipse cx="24.5" cy="33.5" rx="2.8" ry="3.6" fill="#1f1f1f"/>
+  <ellipse cx="39.5" cy="33.5" rx="2.8" ry="3.6" fill="#1f1f1f"/>
+  <circle cx="25.4" cy="32.2" r="1" fill="#ffffff"/>
+  <circle cx="40.4" cy="32.2" r="1" fill="#ffffff"/>
+  <!-- nose -->
+  <ellipse cx="32" cy="40" rx="2.2" ry="1.6" fill="#f0a878"/>
+  <!-- mouth -->
+  <path d="M22 43.5 Q32 46 42 43.5 Q40 54 32 54 Q24 54 22 43.5 Z" fill="#7a1d1d"/>
+  <path d="M23.5 44.6 Q32 46.6 40.5 44.6 L40 47 Q32 48.5 24 47 Z" fill="#ffffff"/>
+  <path d="M26.5 51.5 Q32 48 37.5 51.5 Q35 54 32 54 Q29 54 26.5 51.5 Z" fill="#e5484d"/>
+  <!-- book -->
+  <path d="M2 56 Q16 52 31 56 L31 64 L2 64 Z" fill="#2fa84f"/>
+  <path d="M62 56 Q48 52 33 56 L33 64 L62 64 Z" fill="#2fa84f"/>
+  <path d="M8 57.5 Q18 55 29 58 M35 58 Q46 55 56 57.5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+</svg>
