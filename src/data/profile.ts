@@ -56,6 +56,13 @@ export const projects: Project[] = [
     pypi: 'fhirpath',
   },
   {
+    name: 'FHIR Resource Access Control Manager',
+    repo: 'nazrulworld/fhir-resource-access-control-manager',
+    description: 'A typed Python toolkit implementing the HL7 SMART App Launch specification (v2.2.0). You use it to build your own SMART-enabled FHIR authorization server and to protect your FHIR resource server.',
+    language: 'Python',
+    pypi: 'fhir-resource-access-control-manager',
+  },
+  {
     name: 'FHIR Validation Service',
     repo: 'nazrulworld/fhir-validation-service',
     description: 'A high-performance, horizontally scalable FHIR validation service built with Vert.x, HAPI FHIR, PostgreSQL and Redis.',
