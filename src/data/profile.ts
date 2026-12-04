@@ -80,10 +80,9 @@ export const projects: Project[] = [
 
 export const earlierWork = [
   { name: 'plone.app.fhirfield', url: 'https://github.com/nazrulworld/plone.app.fhirfield', note: 'FHIR field for Plone' },
-  { name: 'guillotina_fhirfield', url: 'https://github.com/nazrulworld/guillotina_fhirfield', note: 'FHIR field for Guillotina' },
+  { name: 'collective.recipe.vscode', url: 'https://pypi.org/project/collective.recipe.vscode/', note: 'collective.recipe.vscode is the buildout recipe for Visual Studio Code lover who wants python autocomplete and intelliSense features'},
   { name: 'fhir-validation-service-pyclient', url: 'https://github.com/nazrulworld/fhir-validation-service-pyclient', note: 'Typed sync + async Python SDK for the validation service' },
-  { name: 'fhir.profiling', url: 'https://github.com/nazrulworld/fhir.profiling', note: 'Profiling support for fhir.resources' },
-  { name: 'heart', url: 'https://github.com/nazrulworld/heart', note: 'HEART (Health Relationship Trust) in Python' },
+  { name: 'plone.recipe.sublimetext', url: 'https://pypi.org/project/plone.recipe.sublimetext/', note: 'plone.recipe.sublimetext is the buildout recipe for ST3 lover who wants python IDE like features while developing python Buildout based project.' },
 ];
 
 export const expertise = [
