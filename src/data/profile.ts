@@ -61,6 +61,7 @@ export const projects: Project[] = [
     description: 'A typed Python toolkit implementing the HL7 SMART App Launch specification (v2.2.0). You use it to build your own SMART-enabled FHIR authorization server and to protect your FHIR resource server.',
     language: 'Python',
     pypi: 'fhir-resource-access-control-manager',
+    docs: 'fhir-resource-access-control-manager',
   },
   {
     name: 'FHIR Validation Service',
