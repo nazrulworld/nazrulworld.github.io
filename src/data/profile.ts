@@ -2,7 +2,7 @@
 
 export const profile = {
   name: 'Md Nazrul Islam',
-  headline: 'Bridging modern Python and healthcare interoperability.',
+  headline: 'Bridging modern Python with healthcare interoperability.',
   role: 'Software developer · Healthcare IT',
   location: 'Copenhagen, Denmark',
   company: { name: 'Zitelab ApS', url: 'https://zitelab.dk' },
