@@ -41,21 +41,7 @@ export const flagship: Project = {
 };
 
 export const projects: Project[] = [
-  {
-    name: 'fhir-core',
-    repo: 'nazrulworld/fhir-core',
-    description: 'The core library for FHIR in Python, powered by Pydantic v2.',
-    language: 'Python',
-    pypi: 'fhir-core',
-  },
-  {
-    name: 'fhirpath',
-    repo: 'nazrulworld/fhirpath',
-    description: 'A FHIRPath implementation in Python: query and navigate FHIR data with the standard path language.',
-    language: 'Python',
-    pypi: 'fhirpath',
-  },
-  {
+    {
     name: 'FHIR Resource Access Control Manager',
     repo: 'nazrulworld/fhir-resource-access-control-manager',
     description: 'A typed Python toolkit implementing the HL7 SMART App Launch specification (v2.2.0). You use it to build your own SMART-enabled FHIR authorization server and to protect your FHIR resource server.',
@@ -69,6 +55,28 @@ export const projects: Project[] = [
     description: 'A high-performance, horizontally scalable FHIR validation service built with Vert.x, HAPI FHIR, PostgreSQL and Redis.',
     language: 'Java',
     docs: '/fhir-validation-service/',
+  },
+  {
+    name: 'FHIR Validation Service pyclient',
+    repo: 'nazrulworld/fhir-validation-service-pyclient',
+    description: 'Typed Python SDK, sync and async, for the FHIR Validation Service (FVS)',
+    language: 'Python',
+    pypi: 'fhir-validation-service-pyclient',
+    docs: '/fhir-validation-service-pyclient/',
+  },
+  {
+    name: 'fhir-core',
+    repo: 'nazrulworld/fhir-core',
+    description: 'The core library for FHIR in Python, powered by Pydantic v2.',
+    language: 'Python',
+    pypi: 'fhir-core',
+  },
+  {
+    name: 'fhirpath',
+    repo: 'nazrulworld/fhirpath',
+    description: 'A FHIRPath implementation in Python: query and navigate FHIR data with the standard path language.',
+    language: 'Python',
+    pypi: 'fhirpath',
   },
   {
     name: 'fhirspec',

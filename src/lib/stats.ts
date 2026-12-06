@@ -7,7 +7,8 @@ const FALLBACK_STARS: Record<string, number> = {
   'nazrulworld/fhir-core': 24,
   'nazrulworld/fhirspec': 3,
   'nazrulworld/fhir-validation-service': 1,
-  'nazrulworld/fhir-resource-access-control-manager': 1
+  'nazrulworld/fhir-resource-access-control-manager': 1,
+  'nazrulworld/fhir-validation-service-pyclient': 1,
 };
 const FALLBACK_MONTHLY_DOWNLOADS = 2_600_000;
 
