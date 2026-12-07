@@ -1,0 +1,9 @@
+---
+import { profile } from '../data/profile';
+
+const year = new Date().getFullYear();
+---
+<footer class="wrap footer">
+  <span>© {year} {profile.name}</span>
+  <span>Built with Astro · Hosted on GitHub Pages</span>
+</footer>

@@ -8,8 +8,7 @@ Project sites are served from their own repositories under this domain, for exam
 
 ## Editing content
 
-All text, projects and expertise live in `src/data/profile.ts`. GitHub stars and PyPI downloads are fetched
-at build time (`src/lib/stats.ts`) with fallbacks, so builds never fail on rate limits.
+Profile details, projects, expertise, standards and stack live in `src/data/profile.ts`; page layout and section framing live in `src/pages/index.astro` and `src/components/`. GitHub stars and PyPI downloads are fetched at build time (`src/lib/stats.ts`) with fallbacks, so builds never fail on rate limits or timeouts.
 
 ## Local development
 

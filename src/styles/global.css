@@ -67,9 +67,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 .mark img { display: block; width: 100%; height: 100%; }
 .mark:hover { transform: rotate(-6deg) scale(1.05); }
 nav { display: flex; gap: 4px; margin-left: auto; }
-nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; padding: 6px 12px; border-radius: 999px; }
+nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
 nav a:hover { color: var(--text); background: var(--surface-2); }
-@media (max-width: 520px) { nav a:not(:last-child) { display: none; } }
+@media (max-width: 520px) {
+  .topbar-inner { gap: 10px; }
+  nav { gap: 2px; }
+  nav a { font-size: 0.84rem; padding: 6px 8px; }
+}
 .theme-toggle {
   border: 1px solid var(--line); background: var(--surface); color: var(--text); width: 36px; height: 36px;
   border-radius: 50%; display: grid; place-items: center; cursor: pointer; padding: 0;
@@ -199,12 +203,12 @@ nav a:hover { color: var(--text); background: var(--surface-2); }
 .chips-lg li { font-size: 0.92rem; padding: 6px 14px; }
 
 /* Project cards */
-.cards { columns: 1; column-gap: 20px; }
-@media (min-width: 640px) { .cards { columns: 2; } }
-@media (min-width: 960px) { .cards { columns: 3; } }
+.cards { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px;
-  display: flex; flex-direction: column; break-inside: avoid; margin-bottom: 20px; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  display: flex; flex-direction: column; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 .card:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); transform: translateY(-2px); box-shadow: var(--shadow); }
 .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 0.82rem; }
@@ -216,7 +220,7 @@ nav a:hover { color: var(--text); background: var(--surface-2); }
 .card h3 a { color: var(--text); text-decoration: none; }
 .card h3 a:hover { color: var(--accent); }
 .card p { color: var(--muted); font-size: 0.95rem; margin: 0 0 16px; }
-.card-links { display: flex; gap: 16px; font-size: 0.9rem; }
+.card-links { display: flex; gap: 16px; font-size: 0.9rem; margin-top: auto; }
 
 .earlier { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px; }
 .earlier summary { cursor: pointer; color: var(--muted); font-weight: 500; }

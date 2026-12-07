@@ -12,8 +12,13 @@ const FALLBACK_STARS: Record<string, number> = {
 };
 const FALLBACK_MONTHLY_DOWNLOADS = 2_600_000;
 
+const REQUEST_TIMEOUT_MS = 5_000;
+
 async function getJson(url: string, headers: Record<string, string> = {}) {
-  const res = await fetch(url, { headers: { 'User-Agent': 'nazrul.dk-build', ...headers } });
+  const res = await fetch(url, {
+    headers: { 'User-Agent': 'nazrul.dk-build', ...headers },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return res.json();
 }
@@ -28,7 +33,8 @@ export async function getStars(repos: string[]): Promise<Record<string, number>>
     repos.map(async (repo) => {
       try {
         out[repo] = (await getJson(`https://api.github.com/repos/${repo}`, ghHeaders)).stargazers_count;
-      } catch {
+      } catch (err) {
+        console.warn(`[stats] GitHub stars fallback for ${repo}:`, err instanceof Error ? err.message : err);
         out[repo] = FALLBACK_STARS[repo] ?? 0;
       }
     }),
@@ -39,7 +45,8 @@ export async function getStars(repos: string[]): Promise<Record<string, number>>
 export async function getMonthlyDownloads(pkg: string): Promise<number> {
   try {
     return (await getJson(`https://pypistats.org/api/packages/${pkg}/recent`)).data.last_month;
-  } catch {
+  } catch (err) {
+    console.warn(`[stats] PyPI downloads fallback for ${pkg}:`, err instanceof Error ? err.message : err);
     return FALLBACK_MONTHLY_DOWNLOADS;
   }
 }

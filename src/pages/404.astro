@@ -1,11 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 ---
-<Base title="Page not found · Md Nazrul Islam" description="This page does not exist.">
+<Base title="Page not found · Md Nazrul Islam" description="This page does not exist." noindex>
+  <Header isHome={false} />
   <main class="wrap simple">
     <p class="eyebrow">404</p>
     <h1>Page not found</h1>
     <p>Go to the <a href="/">home page</a>, or to the
       <a href="/fhir-validation-service/">FHIR Validation Service user guide</a>.</p>
   </main>
+  <Footer />
 </Base>

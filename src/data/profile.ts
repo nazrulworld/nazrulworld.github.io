@@ -6,6 +6,11 @@ export const profile = {
   role: 'Software developer · Healthcare IT',
   location: 'Copenhagen, Denmark',
   company: { name: 'Zitelab ApS', url: 'https://zitelab.dk' },
+  email: 'connect2nazrul@gmail.com',
+  experience: {
+    enterpriseYears: '10+',
+    healthcareYears: 7,
+  },
   summary: [
     'I am a software developer with over 10 years of experience building enterprise-grade applications. My focus is healthcare IT systems, with a strong background in both Python and Java.',
     'I am the author and maintainer of fhir.resources, the widely used Python library for working with HL7® FHIR® data models. For the past 7 years I have worked on national-scale healthcare IT infrastructure in Denmark, and I advocate for modern programming practices in regulated healthcare environments.',
@@ -15,7 +20,7 @@ export const profile = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/nazrulworld/' },
     { label: 'Blog', url: 'https://nazrulworld.wordpress.com/' },
     { label: 'X', url: 'https://x.com/nazrulworld' },
-    {label: 'PyPi', url: 'https://pypi.org/user/nazrulworld/' },
+    { label: 'PyPI', url: 'https://pypi.org/user/nazrulworld/' },
   ],
 };
 
@@ -36,30 +41,32 @@ export const flagship: Project = {
     'Pydantic-powered Python models for every HL7® FHIR® resource and data type: R5, R4B and STU3, with validation and JSON, XML and YAML support built in.',
   language: 'Python',
   pypi: 'fhir.resources',
-  docs: 'fhir.resources',
+  docs: '/fhir.resources/',
   highlights: ['FHIR R5 · R4B · STU3', 'Pydantic v2 validation', 'JSON · XML · YAML'],
 };
 
 export const projects: Project[] = [
-    {
+  {
     name: 'FHIR Resource Access Control Manager',
     repo: 'nazrulworld/fhir-resource-access-control-manager',
-    description: 'A typed Python toolkit implementing the HL7 SMART App Launch specification (v2.2.0). You use it to build your own SMART-enabled FHIR authorization server and to protect your FHIR resource server.',
+    description:
+      'A typed Python toolkit implementing the HL7 SMART App Launch specification (v2.2.0) to build SMART-enabled FHIR authorization servers and protect FHIR resource servers.',
     language: 'Python',
     pypi: 'fhir-resource-access-control-manager',
-    docs: 'fhir-resource-access-control-manager',
+    docs: '/fhir-resource-access-control-manager/',
   },
   {
     name: 'FHIR Validation Service',
     repo: 'nazrulworld/fhir-validation-service',
-    description: 'A high-performance, horizontally scalable FHIR validation service built with Vert.x, HAPI FHIR, PostgreSQL and Redis.',
+    description:
+      'A high-performance, horizontally scalable FHIR validation service built with Vert.x, HAPI FHIR, PostgreSQL and Redis.',
     language: 'Java',
     docs: '/fhir-validation-service/',
   },
   {
     name: 'FHIR Validation Service pyclient',
     repo: 'nazrulworld/fhir-validation-service-pyclient',
-    description: 'Typed Python SDK, sync and async, for the FHIR Validation Service (FVS)',
+    description: 'Typed sync and async Python SDK for the FHIR Validation Service (FVS).',
     language: 'Python',
     pypi: 'fhir-validation-service-pyclient',
     docs: '/fhir-validation-service-pyclient/',
@@ -89,9 +96,8 @@ export const projects: Project[] = [
 
 export const earlierWork = [
   { name: 'plone.app.fhirfield', url: 'https://github.com/nazrulworld/plone.app.fhirfield', note: 'FHIR field for Plone' },
-  { name: 'collective.recipe.vscode', url: 'https://pypi.org/project/collective.recipe.vscode/', note: 'collective.recipe.vscode is the buildout recipe for Visual Studio Code lover who wants python autocomplete and intelliSense features'},
-  { name: 'fhir-validation-service-pyclient', url: 'https://github.com/nazrulworld/fhir-validation-service-pyclient', note: 'Typed sync + async Python SDK for the validation service' },
-  { name: 'plone.recipe.sublimetext', url: 'https://pypi.org/project/plone.recipe.sublimetext/', note: 'plone.recipe.sublimetext is the buildout recipe for ST3 lover who wants python IDE like features while developing python Buildout based project.' },
+  { name: 'collective.recipe.vscode', url: 'https://pypi.org/project/collective.recipe.vscode/', note: 'Buildout recipe for Python IntelliSense and autocomplete in Visual Studio Code' },
+  { name: 'plone.recipe.sublimetext', url: 'https://pypi.org/project/plone.recipe.sublimetext/', note: 'Buildout recipe for Python IDE features in Sublime Text 3' },
 ];
 
 export const expertise = [
@@ -107,7 +113,7 @@ export const expertise = [
   },
   {
     title: 'Security frameworks',
-    body: 'Federated security and token-based authorization across organisations.',
+    body: 'Federated security and token-based authorization across organizations.',
     items: ['STS with SAML', 'Microsoft ADFS', 'OAuth 2.0', 'OpenID Connect', 'UMA2'],
   },
   {
@@ -123,7 +129,7 @@ export const expertise = [
   {
     title: 'Distributed systems',
     body: 'Microservice architectures in Python and Java, built for throughput and reliability.',
-    items: ['Celery task queues', 'Distributed messaging', 'Performance optimisation', 'Automated test pipelines'],
+    items: ['Celery task queues', 'Distributed messaging', 'Performance optimization', 'Automated test pipelines'],
   },
 ];
 

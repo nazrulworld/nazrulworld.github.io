@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import {
   profile, flagship, projects, earlierWork, expertise, standards, stack,
 } from '../data/profile';
@@ -15,32 +17,20 @@ const [stars, downloads] = await Promise.all([
 const totalStars = Object.values(stars).reduce((a, b) => a + b, 0);
 
 const stats = [
-  { value: '10+', label: 'years building enterprise software' },
-  { value: '7', label: 'years on Danish national health infrastructure' },
+  { value: profile.experience.enterpriseYears, label: 'years building enterprise software' },
+  { value: String(profile.experience.healthcareYears), label: 'years on Danish national health infrastructure' },
   { value: compact(downloads), label: 'monthly PyPI downloads of fhir.resources' },
   { value: compact(totalStars), label: 'GitHub stars across FHIR libraries' },
 ];
 
-const year = new Date().getFullYear();
+const linkedInUrl = profile.links.find((l) => l.label === 'LinkedIn')?.url ?? 'https://www.linkedin.com/in/nazrulworld/';
+const githubUrl = profile.links.find((l) => l.label === 'GitHub')?.url ?? 'https://github.com/nazrulworld';
 ---
 <Base
   title={`${profile.name} · Healthcare IT & FHIR`}
   description={`${profile.name}: software developer in ${profile.location}, author of fhir.resources, building healthcare interoperability with Python and Java.`}
 >
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="#top" class="mark" aria-label="Home"><img src="/favicon.svg" alt="" width="40" height="40" /></a>
-      <nav aria-label="Sections">
-        <a href="#work">Open source</a>
-        <a href="#expertise">Expertise</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-    </div>
-  </header>
+  <Header isHome />
 
   <main id="top">
     <!-- Hero -->
@@ -50,7 +40,7 @@ const year = new Date().getFullYear();
       <h1 class="reveal">{profile.headline}</h1>
       <p class="lede reveal">
         I'm <strong>{profile.name}</strong>, author and maintainer of
-        <a href={`https://github.com/${flagship.repo}`}>fhir.resources</a> —a widely adopted Python library for HL7® FHIR® data models.
+        <a href={`https://github.com/${flagship.repo}`}>fhir.resources</a> — a widely adopted Python library for HL7® FHIR® data models.
         I build healthcare systems in Python and Java and integrate them with enterprise health infrastructure.
       </p>
       <p class="meta reveal">
@@ -112,8 +102,9 @@ const year = new Date().getFullYear();
             {flagship.highlights?.map((h) => <li>{h}</li>)}
           </ul>
           <div class="actions">
-            <a class="btn" href={`https://nazrul.dk/${flagship.docs}`}>User guide</a>
-            <a class="btn ghost" href={`https://pypi.org/project/${flagship.pypi}/`}>PyPI</a>
+            {flagship.docs && <a class="btn" href={flagship.docs}>User guide</a>}
+            <a class="btn ghost" href={`https://github.com/${flagship.repo}`}>Source</a>
+            {flagship.pypi && <a class="btn ghost" href={`https://pypi.org/project/${flagship.pypi}/`}>PyPI</a>}
           </div>
         </div>
         <div class="flagship-figures">
@@ -160,8 +151,8 @@ patient = Patient.model_validate({"{"}
     <section id="expertise" class="wrap section" aria-labelledby="exp-h">
       <h2 id="exp-h" class="section-title">National-scale healthcare IT</h2>
       <p class="section-lede reveal">
-        Seven years of building and integrating the systems behind Danish digital health: identity, medication,
-        home monitoring, secure messaging and research data.
+        {profile.experience.healthcareYears} years of building and integrating the systems behind Danish digital health:
+        identity, medication, home monitoring, secure messaging and research data.
       </p>
       <ul class="expertise">
         {expertise.map((e, i) => (
@@ -196,36 +187,12 @@ patient = Patient.model_validate({"{"}
       <h2 id="contact-h">Let's build better healthcare software.</h2>
       <p>Interested in FHIR, interoperability or Python in regulated environments? Get in touch.</p>
       <div class="actions">
-        <a class="btn" href="https://www.linkedin.com/in/nazrulworld/">Connect on LinkedIn</a>
-        <a class="btn ghost" href="https://github.com/nazrulworld">Follow on GitHub</a>
-        <a class="btn ghost" href="mailto:connect2nazrul@gmail.com">Email me</a>
+        <a class="btn" href={linkedInUrl}>Connect on LinkedIn</a>
+        <a class="btn ghost" href={githubUrl}>Follow on GitHub</a>
+        <a class="btn ghost" href={`mailto:${profile.email}`}>Email me</a>
       </div>
     </section>
   </main>
 
-  <footer class="wrap footer">
-    <span>© {year} {profile.name}</span>
-    <span>Built with Astro · Hosted on GitHub Pages</span>
-  </footer>
-
-  <script>
-    const root = document.documentElement;
-    document.querySelector('.theme-toggle')?.addEventListener('click', () => {
-      const dark = root.dataset.theme
-        ? root.dataset.theme === 'dark'
-        : matchMedia('(prefers-color-scheme: dark)').matches;
-      root.dataset.theme = dark ? 'light' : 'dark';
-      try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-    });
-
-    // Reveal on scroll
-    const items = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      root.classList.add('js-reveal');
-      const io = new IntersectionObserver((entries) => {
-        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      }, { rootMargin: '0px 0px -8% 0px' });
-      items.forEach((el) => io.observe(el));
-    }
-  </script>
+  <Footer />
 </Base>
