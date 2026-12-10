@@ -84,6 +84,7 @@ export const projects: Project[] = [
     description: 'A FHIRPath implementation in Python: query and navigate FHIR data with the standard path language.',
     language: 'Python',
     pypi: 'fhirpath',
+    docs: '/fhirpath/'
   },
   {
     name: 'fhirspec',
